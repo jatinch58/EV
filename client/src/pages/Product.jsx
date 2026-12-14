@@ -24,7 +24,7 @@ export default function Product() {
         <p>Min. order qty: <b>{p.minQty} {p.unit}</b> · {p.stock > 0 ? `${p.stock} in stock` : 'Out of stock'}</p>
         <div className="row">
           <input className="qty" type="number" min={p.minQty} max={p.stock} value={qty} onChange={(e) => setQty(Math.max(p.minQty, Number(e.target.value) || p.minQty))} />
-          <button className="btn primary lg" disabled={p.stock < 1} onClick={() => { add(p, qty); nav('/cart'); }}>Add to Quote</button>
+          <button className="btn primary lg" disabled={p.stock < 1} onClick={() => { add(p, qty); nav('/cart'); }}>Add to Cart</button>
         </div>
       </div>
     </div>

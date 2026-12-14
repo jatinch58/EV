@@ -27,7 +27,7 @@ function Header() {
         </form>
         <div className="actions">
           {user ? <button className="btn ghost" onClick={logout}>Logout</button> : <Link className="btn ghost" to="/login">Login</Link>}
-          <Link to="/cart" className="btn primary">Quote / Cart <b>{count}</b></Link>
+          <Link to="/cart" className="btn primary">Cart <b>{count}</b></Link>
         </div>
       </div>
     </header>

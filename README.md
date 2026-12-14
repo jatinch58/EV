@@ -13,6 +13,6 @@
 
 ## Structure
 - `server/` Express API, Prisma schema (User, Category, Product, Order, OrderItem), JWT auth, admin routes
-- `client/` Vite + React, storefront (home, catalog, product, quote/cart, checkout, orders) and `/admin`
+- `client/` Vite + React, storefront (home, catalog, product, cart, checkout, orders) and `/admin`
 
 Change `JWT_SECRET` in `server/.env` and the seeded admin password before deploying.

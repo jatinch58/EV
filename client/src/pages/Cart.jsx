@@ -7,12 +7,12 @@ export const MIN_ORDER = 5000;
 export default function Cart() {
   const { cart, setQty, remove, total } = useStore();
   const nav = useNavigate();
-  if (!cart.length) return <div className="container section"><h2>Your quote is empty</h2><Link className="btn primary" to="/shop">Browse catalog</Link></div>;
+  if (!cart.length) return <div className="container section"><h2>Your cart is empty</h2><Link className="btn primary" to="/shop">Browse catalog</Link></div>;
   const short = MIN_ORDER - total;
   return (
     <div className="container section cartpage">
       <div>
-        <h2>Quote / Cart</h2>
+        <h2>Cart</h2>
         {cart.map((x) => (
           <div className="card line" key={x.id}>
             <div className="grow"><b>{x.name}</b><br /><small className="muted">{rupee(x.price)} / {x.unit} · min {x.minQty}</small></div>

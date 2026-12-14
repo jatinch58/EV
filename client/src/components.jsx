@@ -14,7 +14,7 @@ export function ProductCard({ p }) {
         <Link to={`/product/${p.slug}`} className="pname">{p.name}</Link>
         <div className="price">{rupee(p.price)} <small>/ {p.unit}</small></div>
         <small className="muted">Min. {p.minQty} {p.unit} · {p.stock > 0 ? 'In stock' : 'Out of stock'}</small>
-        <button className="btn primary block" disabled={p.stock < 1} onClick={() => add(p)}>Add to Quote</button>
+        <button className="btn primary block" disabled={p.stock < 1} onClick={() => add(p)}>Add to Cart</button>
       </div>
     </div>
   );
