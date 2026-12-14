@@ -12,6 +12,7 @@ import AdminLayout from './admin/AdminLayout';
 function Header() {
   const { user, logout, count } = useStore();
   const nav = useNavigate();
+  const firstName = (user?.name || '').trim().split(/\s+/)[0] || 'User';
   return (
     <header className="header">
       <div className="container header-in">
@@ -28,6 +29,12 @@ function Header() {
         <div className="actions">
           {user ? <button className="btn ghost" onClick={logout}>Logout</button> : <Link className="btn ghost" to="/login">Login</Link>}
           <Link to="/cart" className="btn primary">Cart <b>{count}</b></Link>
+          {user && (
+            <div className="profile" title={user.name}>
+              <span className="avatar">{firstName[0]?.toUpperCase()}</span>
+              <span className="pname">{firstName}</span>
+            </div>
+          )}
         </div>
       </div>
     </header>

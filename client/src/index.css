@@ -21,7 +21,10 @@ h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 1rem}
 .nav a:hover,.nav a.active{background:#eef2f7}
 .search{flex:1;max-width:340px;margin-left:auto}
 .search input{width:100%;border-radius:999px;background:#f1f5f9;border-color:transparent}
-.actions{display:flex;gap:8px}
+.actions{display:flex;gap:8px;align-items:center}
+.profile{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:.92rem}
+.avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ecfdf5;color:var(--brand-d);font-weight:700}
+@media(max-width:640px){.pname{display:none}.profile{padding:4px}}
 
 input,select,textarea{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;outline:none;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
