@@ -1,0 +1,33 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useStore } from '../store';
+import { rupee } from '../api';
+
+export const MIN_ORDER = 5000;
+
+export default function Cart() {
+  const { cart, setQty, remove, total } = useStore();
+  const nav = useNavigate();
+  if (!cart.length) return <div className="container section"><h2>Your quote is empty</h2><Link className="btn primary" to="/shop">Browse catalog</Link></div>;
+  const short = MIN_ORDER - total;
+  return (
+    <div className="container section cartpage">
+      <div>
+        <h2>Quote / Cart</h2>
+        {cart.map((x) => (
+          <div className="card line" key={x.id}>
+            <div className="grow"><b>{x.name}</b><br /><small className="muted">{rupee(x.price)} / {x.unit} · min {x.minQty}</small></div>
+            <input className="qty" type="number" min={x.minQty} value={x.qty} onChange={(e) => setQty(x.id, Number(e.target.value) || x.minQty)} />
+            <b className="lt">{rupee(x.price * x.qty)}</b>
+            <button className="btn ghost" onClick={() => remove(x.id)} aria-label="Remove">✕</button>
+          </div>
+        ))}
+      </div>
+      <aside className="card summary">
+        <h3>Summary</h3>
+        <div className="sum"><span>Total</span><b>{rupee(total)}</b></div>
+        {short > 0 && <p className="warn">Add {rupee(short)} more to reach the ₹5,000 minimum order.</p>}
+        <button className="btn primary block lg" disabled={short > 0} onClick={() => nav('/checkout')}>Proceed to checkout</button>
+      </aside>
+    </div>
+  );
+}
