@@ -105,3 +105,18 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu
   .nav,.search{display:none}.side{position:static;flex-direction:row;flex-wrap:wrap}
   .header-in{gap:10px}.logo small{display:none}
 }
+
+/* Add-to-cart toast */
+.toast{position:fixed;right:20px;bottom:24px;z-index:100;display:flex;align-items:center;gap:12px;max-width:min(380px,calc(100vw - 32px));padding:12px 14px;overflow:hidden;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,.18);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.4,1)}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast-thumb{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#ecfdf5;color:var(--brand-d);font-weight:700;overflow:hidden}
+.toast-thumb img{width:100%;height:100%;object-fit:cover}
+.toast-body{display:flex;flex-direction:column;min-width:0;font-size:.92rem}
+.toast-body small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-check{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:4px;border-radius:50%;background:var(--brand);color:#fff;font-size:.7rem}
+.toast-link{flex:none;padding:7px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:600}
+.toast-link:hover{background:var(--brand-d)}
+.toast-x{flex:none;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;padding:0 2px}
+.toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brand);transform-origin:left;animation:toast-bar 3.2s linear forwards}
+@keyframes toast-bar{to{transform:scaleX(0)}}
+@media(max-width:600px){.toast{left:16px;right:16px;bottom:16px;max-width:none}}
