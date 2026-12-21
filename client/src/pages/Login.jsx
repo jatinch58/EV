@@ -22,9 +22,9 @@ export default function Login() {
   return (
     <form className="card auth" onSubmit={submit}>
       <h2>{mode === 'login' ? 'Welcome back' : 'Create account'}</h2>
-      {mode === 'register' && <><input placeholder="Full name" value={f.name} onChange={on('name')} required /><input placeholder="Phone" value={f.phone} onChange={on('phone')} /></>}
-      <input type="email" placeholder="Email" value={f.email} onChange={on('email')} required />
-      <input type="password" placeholder="Password (min 6)" value={f.password} onChange={on('password')} required minLength={6} />
+      {mode === 'register' && <><input autoComplete="name" placeholder="Full name" value={f.name} onChange={on('name')} required /><input type="tel" inputMode="tel" autoComplete="tel" placeholder="Phone" value={f.phone} onChange={on('phone')} /></>}
+      <input type="email" autoComplete="email" placeholder="Email" value={f.email} onChange={on('email')} required />
+      <input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} placeholder="Password (min 6)" value={f.password} onChange={on('password')} required minLength={6} />
       {err && <p className="warn">{err}</p>}
       <button className="btn primary block lg">{mode === 'login' ? 'Login' : 'Sign up'}</button>
       <button type="button" className="link" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
