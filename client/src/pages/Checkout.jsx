@@ -22,10 +22,10 @@ export default function Checkout() {
     <form className="container section cartpage" onSubmit={submit}>
       <div className="card form">
         <h2>Delivery details</h2>
-        <input placeholder="Full name" value={f.name} onChange={on('name')} required />
-        <input placeholder="Phone" value={f.phone} onChange={on('phone')} required minLength={10} />
-        <input placeholder="Address" value={f.address} onChange={on('address')} required />
-        <div className="two"><input placeholder="City" value={f.city} onChange={on('city')} required /><input placeholder="Pincode" value={f.pincode} onChange={on('pincode')} required minLength={6} /></div>
+        <input placeholder="Full name" autoComplete="name" value={f.name} onChange={on('name')} required />
+        <input type="tel" inputMode="tel" autoComplete="tel" placeholder="Phone" value={f.phone} onChange={on('phone')} required minLength={10} />
+        <input autoComplete="street-address" placeholder="Address" value={f.address} onChange={on('address')} required />
+        <div className="two"><input autoComplete="address-level2" placeholder="City" value={f.city} onChange={on('city')} required /><input inputMode="numeric" autoComplete="postal-code" placeholder="Pincode" value={f.pincode} onChange={on('pincode')} required minLength={6} /></div>
         <textarea placeholder="Note (optional)" value={f.note} onChange={on('note')} />
       </div>
       <aside className="card summary">
