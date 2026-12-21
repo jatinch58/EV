@@ -21,13 +21,13 @@ export function StoreProvider({ children }) {
   const add = (p, qty) => setCart((c) => {
     const q = qty ?? p.minQty;
     const i = c.findIndex((x) => x.id === p.id);
-    if (i >= 0) return c.map((x, j) => (j === i ? { ...x, qty: x.qty + q } : x));
+    if (i >= 0) return c.map((x, j) => (j === i ? { ...x, qty: (Number(x.qty) || 0) + q } : x));
     return [...c, { id: p.id, name: p.name, price: p.price, unit: p.unit, minQty: p.minQty, image: p.image, qty: q }];
   });
-  const setQty = (id, qty) => setCart((c) => c.map((x) => (x.id === id ? { ...x, qty: Math.max(x.minQty, qty) } : x)));
+  const setQty = (id, qty) => setCart((c) => c.map((x) => (x.id === id ? { ...x, qty } : x)));
   const remove = (id) => setCart((c) => c.filter((x) => x.id !== id));
   const clear = () => setCart([]);
-  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  const total = cart.reduce((s, x) => s + x.price * (Number(x.qty) || 0), 0);
   const count = cart.length;
 
   return <Ctx.Provider value={{ user, ready, login, logout, cart, add, setQty, remove, clear, total, count }}>{children}</Ctx.Provider>;

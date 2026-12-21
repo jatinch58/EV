@@ -9,6 +9,7 @@ export default function Cart() {
   const nav = useNavigate();
   if (!cart.length) return <div className="container section"><h2>Your cart is empty</h2><Link className="btn primary" to="/shop">Browse catalog</Link></div>;
   const short = MIN_ORDER - total;
+  const badQty = cart.some((x) => !(Number(x.qty) >= x.minQty));
   return (
     <div className="container section cartpage">
       <div>
@@ -16,8 +17,12 @@ export default function Cart() {
         {cart.map((x) => (
           <div className="card line" key={x.id}>
             <div className="grow"><b>{x.name}</b><br /><small className="muted">{rupee(x.price)} / {x.unit} · min {x.minQty}</small></div>
-            <input className="qty" type="number" min={x.minQty} value={x.qty} onChange={(e) => setQty(x.id, Number(e.target.value) || x.minQty)} />
-            <b className="lt">{rupee(x.price * x.qty)}</b>
+            <div>
+              <input className="qty" type="number" min={x.minQty} value={x.qty}
+                onChange={(e) => setQty(x.id, e.target.value === '' ? '' : Math.floor(Number(e.target.value)))} />
+              {!(Number(x.qty) >= x.minQty) && <p className="warn" style={{ margin: '4px 0 0' }}>Minimum quantity required ({x.minQty})</p>}
+            </div>
+            <b className="lt">{rupee(x.price * (Number(x.qty) || 0))}</b>
             <button className="btn ghost" onClick={() => remove(x.id)} aria-label="Remove">✕</button>
           </div>
         ))}
@@ -25,8 +30,9 @@ export default function Cart() {
       <aside className="card summary">
         <h3>Summary</h3>
         <div className="sum"><span>Total</span><b>{rupee(total)}</b></div>
+        {badQty && <p className="warn">Minimum quantity required</p>}
         {short > 0 && <p className="warn">Add {rupee(short)} more to reach the ₹5,000 minimum order.</p>}
-        <button className="btn primary block lg" disabled={short > 0} onClick={() => nav('/checkout')}>Proceed to checkout</button>
+        <button className="btn primary block lg" disabled={short > 0 || badQty} onClick={() => nav('/checkout')}>Proceed to checkout</button>
       </aside>
     </div>
   );
