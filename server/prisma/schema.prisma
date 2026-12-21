@@ -27,6 +27,7 @@ model User {
   phone     String?
   password  String
   role      Role     @default(CUSTOMER)
+  active    Boolean  @default(true)
   createdAt DateTime @default(now())
   orders    Order[]
 }
@@ -47,8 +48,10 @@ model Product {
   price       Int // rupees per unit
   unit        String      @default("PCS")
   minQty      Int         @default(1)
+  packSize    Int         @default(1) // qty must be a multiple of this
   stock       Int         @default(0)
   image       String?
+  images      String[] // extra gallery images (image is the main one)
   tags        String[]
   popular     Boolean     @default(false)
   active      Boolean     @default(true)
@@ -60,16 +63,23 @@ model Product {
 
 model Order {
   id        Int         @id @default(autoincrement())
-  userId    Int
-  user      User        @relation(fields: [userId], references: [id])
+  userId    Int? // null = guest order
+  user      User?       @relation(fields: [userId], references: [id])
   status    OrderStatus @default(PENDING)
   total     Int
   name      String
   phone     String
   address   String
   city      String
+  state     String      @default("")
   pincode   String
+  gstin     String?
+  delivery  String      @default("TRANSPORT") // TRANSPORT | PICKUP
   note      String?
+  adminNote String?
+  transporter String?
+  trackingNo  String?
+  history   Json        @default("[]") // [{status, at}]
   items     OrderItem[]
   createdAt DateTime    @default(now())
 }
@@ -83,4 +93,30 @@ model OrderItem {
   name      String
   price     Int
   qty       Int
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model Kit {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  tone        String  @default("a")
+  items       Json    @default("[]") // [{productId, qty}]
+  active      Boolean @default(true)
+  position    Int     @default(0)
+}
+
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  type      String   @default("CONTACT") // CONTACT | COMPLAINT
+  name      String
+  phone     String
+  orderId   Int?
+  message   String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
 }
