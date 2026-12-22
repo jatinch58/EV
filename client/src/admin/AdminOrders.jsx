@@ -20,7 +20,7 @@ function OrderRow({ o, onSaved }) {
     patch({ status: s }, `Marked ${STATUS_LABEL[s]}`);
   };
   const who = o.user?.name && o.user.name !== o.name ? `${o.name} (${o.user.name})` : o.name;
-  const msg = `Hello ${o.name}, this is Radhe EV about your order #${o.id} (${rupee(o.total)}).` +
+  const msg = `Hello ${o.name}, this is JMD about your order #${o.id} (${rupee(o.total)}).` +
     ({ CONFIRMED: ' Your order is confirmed.', SHIPPED: ` Your order is dispatched${x.transporter ? ` via ${x.transporter}` : ''}${x.trackingNo ? `, LR/tracking no: ${x.trackingNo}` : ''}.`, DELIVERED: ' Your order is marked delivered. Thank you!' }[o.status] || ' Please confirm your order details.');
   return (
     <div className={`card order${o.status === 'CANCELLED' ? ' dim' : ''}`}>

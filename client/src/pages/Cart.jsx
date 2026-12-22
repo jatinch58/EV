@@ -21,7 +21,7 @@ export default function Cart() {
     clear();
     notify({ title: 'Cart cleared', sub: `${saved.length} items removed`, actionLabel: 'Undo', onAction: () => setCart(saved) }, 6000);
   };
-  const quote = `Hello Radhe EV, please quote for:\n${cart.map((x) => `• ${x.name} × ${x.qty} ${x.unit}`).join('\n')}\nTotal approx ${rupee(total)}`;
+  const quote = `Hello JMD, please quote for:\n${cart.map((x) => `• ${x.name} × ${x.qty} ${x.unit}`).join('\n')}\nTotal approx ${rupee(total)}`;
   return (
     <div className="container section cartpage">
       <div>

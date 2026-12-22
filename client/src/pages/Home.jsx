@@ -9,7 +9,7 @@ function KitCard({ k }) {
   const { addMany, settings } = useStore();
   const [open, setOpen] = useState(false);
   const add = () => addMany(k.items.map((i) => ({ product: i, qty: i.qty })), k.name);
-  const ask = `Hello Radhe EV, I am interested in the ${k.name} (${rupee(k.total)}). Please share details.`;
+  const ask = `Hello JMD, I am interested in the ${k.name} (${rupee(k.total)}). Please share details.`;
   return (
     <div className={`kit ${k.tone}`}>
       <small>{k.items.length} products</small>
@@ -57,7 +57,7 @@ export default function Home() {
           </div>
           <div className="quick card">
             <h3>Need help finding a part?</h3>
-            <a className="quick-row" href={waLink(s, 'Hello Radhe EV, I want to identify a part. I am sending its photo.')} target="_blank" rel="noreferrer"><i>📷</i><span><b>Search by photo</b><small>Send a photo on WhatsApp</small></span></a>
+            <a className="quick-row" href={waLink(s, 'Hello JMD, I want to identify a part. I am sending its photo.')} target="_blank" rel="noreferrer"><i>📷</i><span><b>Search by photo</b><small>Send a photo on WhatsApp</small></span></a>
             <a className="quick-row" href={`tel:+91${s.phone1}`}><i>📞</i><span><b>Call {s.phone1}</b><small>{s.hours}</small></span></a>
             {s.catalogUrl && <a className="quick-row" href={s.catalogUrl} target="_blank" rel="noreferrer"><i>📄</i><span><b>Download catalog</b><small>Full price list (PDF)</small></span></a>}
           </div>

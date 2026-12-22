@@ -29,7 +29,7 @@ export default function Product() {
 
   const pics = [...new Set([p.image, ...(p.images || [])].filter(Boolean))];
   const needForMin = Math.ceil(minOrder / p.price);
-  const msg = `Hello Radhe EV, I want the rate/availability for: ${p.name} (${location.href})`;
+  const msg = `Hello JMD, I want the rate/availability for: ${p.name} (${location.href})`;
   const share = async () => {
     try {
       if (navigator.share) await navigator.share({ title: p.name, url: location.href });

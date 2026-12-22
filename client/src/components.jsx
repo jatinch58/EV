@@ -66,7 +66,7 @@ export function FloatingContact() {
   return (
     <div className="float-contact no-print">
       <a className="fab call" href={`tel:+91${s.phone1}`} aria-label="Call us">📞</a>
-      <a className="fab wa" href={waLink(s, 'Hello Radhe EV, I want to enquire about spare parts.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+      <a className="fab wa" href={waLink(s, 'Hello JMD, I want to enquire about spare parts.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
         💬
       </a>
     </div>
@@ -111,10 +111,10 @@ export function OrderView({ order, onChange, hideActions }) {
     catch (e) { notify({ title: 'Could not cancel', sub: e.message }, 5000); }
     finally { setBusy(false); }
   };
-  const msg = `Hello Radhe EV, regarding my order #${order.id} (${rupee(order.total)}).`;
+  const msg = `Hello JMD, regarding my order #${order.id} (${rupee(order.total)}).`;
   return (
     <div className="card order orderview">
-      <div className="print-only brand-print"><h2>RADHE EV – Wholesale EV Scooty Spare Parts</h2><p>{settings.address} · {settings.phone1}{settings.phone2 && `, ${settings.phone2}`}</p></div>
+      <div className="print-only brand-print"><h2>JMD – Wholesale EV Scooty Spare Parts</h2><p>{settings.address} · {settings.phone1}{settings.phone2 && `, ${settings.phone2}`}</p></div>
       <div className="between"><b>Order #{order.id}</b><span className={`badge ${order.status}`}>{STATUS_LABEL[order.status]}</span></div>
       <small className="muted">{fmtDate(order.createdAt)}</small>
       <Timeline order={order} />
