@@ -1,4 +1,4 @@
-# Radhe EV – wholesale e-commerce (React + Node + PostgreSQL)
+# JMD – wholesale e-commerce (React + Node + PostgreSQL)
 
 ## Run locally
 1. Start Postgres: `docker compose up -d` (start Docker Desktop first)

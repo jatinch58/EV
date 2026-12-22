@@ -21,7 +21,7 @@ export default function OrderDone() {
       <p className="muted">{err || 'Enter your phone number on the tracking page to view this order.'}</p>
       <Link className="btn primary" to={`/track?id=${id}`}>Track this order</Link></div>
   );
-  const msg = `Hello Radhe EV, I placed order #${order.id} (${rupee(order.total)}):\n${order.items.map((i) => `• ${i.name} × ${i.qty}`).join('\n')}\nPlease confirm stock and rate.`;
+  const msg = `Hello JMD, I placed order #${order.id} (${rupee(order.total)}):\n${order.items.map((i) => `• ${i.name} × ${i.qty}`).join('\n')}\nPlease confirm stock and rate.`;
   return (
     <div className="container section done">
       <div className="card pad success no-print">

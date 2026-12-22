@@ -17,7 +17,7 @@ export default function Messages() {
             <small className="muted">{fmtDate(m.createdAt)}</small></div>
           <p className="msg">{m.message}</p>
           <div className="row"><a className="btn ghost" href={`tel:${m.phone}`}>📞 {m.phone}</a>
-            <a className="btn ghost" target="_blank" rel="noreferrer" href={waLink({ whatsapp: '91' + m.phone.replace(/\D/g, '').slice(-10) }, `Hello ${m.name}, this is Radhe EV regarding your message.`)}>💬 WhatsApp</a>
+            <a className="btn ghost" target="_blank" rel="noreferrer" href={waLink({ whatsapp: '91' + m.phone.replace(/\D/g, '').slice(-10) }, `Hello ${m.name}, this is JMD regarding your message.`)}>💬 WhatsApp</a>
             <button className="btn ghost" onClick={() => toggle(m)}>{m.resolved ? 'Re-open' : '✓ Mark resolved'}</button></div>
         </div>
       ))}

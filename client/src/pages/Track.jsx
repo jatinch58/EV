@@ -10,7 +10,7 @@ export default function Track() {
   const [order, setOrder] = useState(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  useMeta('Track your order', 'Track your Radhe EV wholesale order with your order number and phone.');
+  useMeta('Track your order', 'Track your JMD wholesale order with your order number and phone.');
   const look = async (e) => {
     e?.preventDefault(); setErr(''); setBusy(true);
     try {

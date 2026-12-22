@@ -32,7 +32,7 @@ function Header({ onMenu }) {
     <header className="header no-print">
       <div className="container header-in">
         <button className="icon-btn menu-btn" aria-label="Open menu" onClick={onMenu}>☰</button>
-        <Link to="/" className="logo"><span className="bolt">⚡</span> RADHE EV <small>Karol Bagh, Delhi</small></Link>
+        <Link to="/" className="logo"><span className="bolt">⚡</span> JMD <small>Karol Bagh, Delhi</small></Link>
         <nav className="nav">
           <NavLink to="/shop" end>Catalog</NavLink>
           <NavLink to="/shop?popular=1">Popular</NavLink>
@@ -79,7 +79,7 @@ function Drawer({ open, onClose }) {
         {L('/about', <>About us</>)}{L('/contact', <>Contact</>)}{L('/complaint', <>Complaint</>)}{L('/terms', <>Terms &amp; conditions</>)}{L('/privacy', <>Privacy</>)}
         <hr />
         <a href={`tel:+91${s.phone1}`}>📞 Call {s.phone1}</a>
-        <a href={waLink(s, 'Hello Radhe EV, I want to enquire about spare parts.')} target="_blank" rel="noreferrer">💬 WhatsApp</a>
+        <a href={waLink(s, 'Hello JMD, I want to enquire about spare parts.')} target="_blank" rel="noreferrer">💬 WhatsApp</a>
         {s.catalogUrl && <a href={s.catalogUrl} target="_blank" rel="noreferrer">📄 Download catalog</a>}
         <hr />
         {user ? <button className="drawer-btn" onClick={() => { logout(); onClose(); }}>Logout ({user.name.split(' ')[0]})</button> : L('/login', 'Login / Sign up')}
@@ -107,7 +107,7 @@ function Footer() {
     <footer className="footer no-print">
       <div className="container foot-grid">
         <div>
-          <div className="logo"><span className="bolt">⚡</span> RADHE EV</div>
+          <div className="logo"><span className="bolt">⚡</span> JMD</div>
           <p>Wholesale EV scooty spare parts. Min. order {rupee(minOrder)} · Pan-India dispatch.</p>
         </div>
         <div>
@@ -127,7 +127,7 @@ function Footer() {
           <Link to="/terms">Terms &amp; conditions</Link><Link to="/privacy">Privacy policy</Link>
         </div>
       </div>
-      <div className="container copy">© {new Date().getFullYear()} Radhe EV · Karol Bagh, Delhi</div>
+      <div className="container copy">© {new Date().getFullYear()} JMD · Karol Bagh, Delhi</div>
     </footer>
   );
 }

@@ -78,7 +78,7 @@ export default function Shop() {
             <h3>No parts found</h3>
             <p className="muted">Try a different word, or ask us. We stock more than what is listed.</p>
             <div className="row"><button className="btn ghost" onClick={reset}>Clear filters</button>
-              <a className="btn primary" href={waLink(settings, `Hello Radhe EV, I am looking for: ${q || title}`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div>
+              <a className="btn primary" href={waLink(settings, `Hello JMD, I am looking for: ${q || title}`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div>
           </div>
         ) : <div className="grid">{data.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>}
         {data.pages > 1 && (

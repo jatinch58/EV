@@ -30,11 +30,11 @@ function EnquiryForm({ type }) {
 
 export function About() {
   const { settings: s, minOrder } = useStore();
-  useMeta('About us', 'Radhe EV is a wholesale supplier of EV scooty spare parts in Karol Bagh, Delhi.');
+  useMeta('About us', 'JMD is a wholesale supplier of EV scooty spare parts in Karol Bagh, Delhi.');
   return (
     <div className="container section narrow prose">
-      <h1>About Radhe EV</h1>
-      <p>Radhe EV supplies EV scooty spare parts to shopkeepers, mechanics and new spare-parts businesses from our market in {s.address}. We are <b>wholesale only</b>: controllers, converters, chargers, brake parts, body parts, accessories and more, with a minimum order of {rupee(minOrder)}.</p>
+      <h1>About JMD</h1>
+      <p>JMD supplies EV scooty spare parts to shopkeepers, mechanics and new spare-parts businesses from our market in {s.address}. We are <b>wholesale only</b>: controllers, converters, chargers, brake parts, body parts, accessories and more, with a minimum order of {rupee(minOrder)}.</p>
       <h3>Why order from us</h3>
       <ul><li>One place for hundreds of fast-moving EV scooty parts</li><li>Ready-made startup kits to open or restock a shop</li><li>Pan-India dispatch by transport or courier</li><li>Visit the shop, or order online and pick up</li></ul>
       <p>{s.hours}</p>
@@ -45,7 +45,7 @@ export function About() {
 
 export function Contact() {
   const { settings: s } = useStore();
-  useMeta('Contact us', 'Call, WhatsApp or visit Radhe EV in Karol Bagh, Delhi.');
+  useMeta('Contact us', 'Call, WhatsApp or visit JMD in Karol Bagh, Delhi.');
   return (
     <div className="container section contact">
       <div>
@@ -53,7 +53,7 @@ export function Contact() {
         <div className="card pad contact-card">
           <p>📍 {s.address}</p><p>🕒 {s.hours}</p>
           <p>📞 <a href={`tel:+91${s.phone1}`}>{s.phone1}</a>{s.phone2 && <>, <a href={`tel:+91${s.phone2}`}>{s.phone2}</a></>}</p>
-          <div className="row"><a className="btn primary" href={waLink(s, 'Hello Radhe EV, I want to enquire about spare parts.')} target="_blank" rel="noreferrer">💬 WhatsApp</a>
+          <div className="row"><a className="btn primary" href={waLink(s, 'Hello JMD, I want to enquire about spare parts.')} target="_blank" rel="noreferrer">💬 WhatsApp</a>
             {s.mapUrl && <a className="btn ghost" href={s.mapUrl} target="_blank" rel="noreferrer">📍 Directions</a>}</div>
         </div>
       </div>
@@ -63,7 +63,7 @@ export function Contact() {
 }
 
 export function Complaint() {
-  useMeta('Complaint', 'Raise a complaint about an order with Radhe EV.');
+  useMeta('Complaint', 'Raise a complaint about an order with JMD.');
   return (
     <div className="container section narrow">
       <h2>Raise a complaint</h2>

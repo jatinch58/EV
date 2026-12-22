@@ -36,7 +36,7 @@ export default function Login() {
       <button type="button" className="link" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErr(''); }}>
         {mode === 'login' ? 'New here? Create an account' : 'Have an account? Login'}
       </button>
-      {mode === 'login' && <a className="link center" href={waLink(settings, 'Hello Radhe EV, I forgot my password. Please help me reset it.')} target="_blank" rel="noreferrer">Forgot password? Message us on WhatsApp</a>}
+      {mode === 'login' && <a className="link center" href={waLink(settings, 'Hello JMD, I forgot my password. Please help me reset it.')} target="_blank" rel="noreferrer">Forgot password? Message us on WhatsApp</a>}
     </form>
   );
 }
